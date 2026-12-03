@@ -1655,16 +1655,12 @@
         <li><span class="ck" aria-hidden="true">≫</span><div>Free first chat — with or without a website<small>Have a website? I review it before I quote. No website yet? We start with a conversation about your business, your market and your goals — a quote never requires a website.</small></div></li>
       </ul>
     </div>
-    <!-- FormSubmit delivery note: messages only arrive AFTER the one-time activation.
-         The first submission sends an "Activate Form" email to khawajaehsan700@gmail.com —
-         click Activate in it once (check Spam/Promotions too). Until then FormSubmit
-         replies success:"false" (activation) and delivers nothing; the script below
-         detects that instead of showing a false success message. -->
-    <form id="contactForm" action="https://formsubmit.co/khawajaehsan700@gmail.com" method="POST" class="reveal">
-      <input type="hidden" name="_subject" value="New enquiry from your portfolio website" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <!-- Web3Forms delivery: no activation needed — every submission goes straight to khawajaehsan700@gmail.com -->
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="reveal">
+      <input type="hidden" name="access_key" value="3a3b689d-d649-4864-ab5d-4698ed0fe162" />
+      <input type="hidden" name="subject" value="New enquiry from your portfolio website" />
+      <input type="hidden" name="from_name" value="Ehsan Aslam Portfolio" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="f-row">
         <div class="field">
           <label for="fName">Full Name *</label>
@@ -1924,7 +1920,7 @@
     animateBars();
   }
 
-  // Contact form — validates, then sends straight to Ehsan's inbox via FormSubmit (no email app)
+  // Contact form — validates, then sends straight to Ehsan's inbox via Web3Forms (no email app, no activation)
   var form = document.getElementById('contactForm');
   function setInvalid(id, bad){
     var field = document.getElementById(id).closest('.field');
@@ -1959,33 +1955,27 @@
     var originalBtn = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Sending…';
-    fetch('https://formsubmit.co/ajax/khawajaehsan700@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify({
+        access_key: '3a3b689d-d649-4864-ab5d-4698ed0fe162',
+        subject: 'New SEO Enquiry — ' + service + ' — ' + name,
+        from_name: 'Ehsan Aslam Portfolio',
         name: name,
         email: email,
-        _replyto: email,
+        replyto: email,
         website: site || '—',
         service: service,
-        message: msg,
-        _subject: 'New SEO Enquiry — ' + service + ' — ' + name,
-        _template: 'table',
-        _captcha: 'false'
+        message: msg
       })
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(data){
-        // FormSubmit answers HTTP 200 even when it refuses a message — most
-        // importantly success:"false" with an "activation" message when the
-        // form has not been activated yet. Never call that a success: the
-        // email was NOT delivered in that case.
-        var okFlag = data && (data.success === true || data.success === 'true');
-        if(!res.ok || (data && (data.success === false || data.success === 'false'))){
+        if(!res.ok || !data || data.success !== true){
           var err = new Error((data && data.message) ? data.message : 'send failed');
           err.formMessage = (data && data.message) ? data.message : '';
           throw err;
         }
-        if(!okFlag && data && data.message){ /* unknown shape — still surface it */ }
         return data;
       });
     }).then(function(){
@@ -1996,23 +1986,9 @@
     }).catch(function(err){
       var subject = encodeURIComponent('SEO Enquiry — ' + service + ' — ' + name);
       var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nWebsite: ' + (site || '—') + '\nService: ' + service + '\n\nProject details:\n' + msg);
-      var needsActivation = err && err.formMessage && /activat/i.test(err.formMessage);
-      if(needsActivation){
-        errorBox.innerHTML = '<strong>Your message was not delivered yet.</strong> This form still needs its one-time activation: FormSubmit has sent an activation email to khawajaehsan700@gmail.com — the site owner must click <strong>Activate</strong> in that email once, and after that every message arrives directly. To complete this send right now (this also triggers the activation email), use the standard send below — or email directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.<br /><button type="button" class="native-send-btn" id="nativeSendBtn">Complete Send via FormSubmit Page</button>';
-      } else {
-        errorBox.innerHTML = 'Sorry — the direct send did not go through just now, so your message has <strong>not</strong> been delivered. Please use the standard send below, or email me directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.<br /><button type="button" class="native-send-btn" id="nativeSendBtn">Send via FormSubmit Page Instead</button>';
-      }
+      errorBox.innerHTML = 'Sorry — the send did not go through just now, so your message has <strong>not</strong> been delivered. Please try again in a moment, or email me directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.';
       errorBox.classList.add('show');
       errorBox.scrollIntoView({behavior:'smooth', block:'center'});
-      var nativeBtn = document.getElementById('nativeSendBtn');
-      if(nativeBtn){
-        nativeBtn.addEventListener('click', function(){
-          // Native POST to formsubmit.co — this is the submission FormSubmit
-          // uses to deliver the message and to send the one-time activation
-          // email when the form is not activated yet.
-          HTMLFormElement.prototype.submit.call(form);
-        });
-      }
     }).finally(function(){
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtn;
