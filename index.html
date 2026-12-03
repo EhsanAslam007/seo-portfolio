@@ -518,6 +518,10 @@
   input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
   textarea{resize:vertical;min-height:7rem}
   .field-error{color:#ff9a76;font-size:.8rem;margin-top:.35rem;display:none}
+  .field-hint{color:var(--muted-dark);font-size:.8rem;margin-top:.4rem;line-height:1.5}
+  label .opt{color:var(--orange);letter-spacing:.06em}
+  .native-send-btn{display:inline-block;margin-top:.7rem;background:var(--orange);color:#fff;border:0;border-radius:var(--radius);padding:.7rem 1.2rem;font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:2.75rem}
+  .native-send-btn:hover{background:var(--orange-dark)}
   .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#ff7a4d}
   .field.invalid .field-error{display:block}
   .form-note{font-size:.85rem;color:var(--muted-dark)}
@@ -1489,7 +1493,7 @@
       </details>
       <details>
         <summary>How can I get started?</summary>
-        <p>Send a message through the contact form with your website and your goal. I will review your site, reply with honest first impressions, and suggest the right starting service.</p>
+        <p>Send a message through the contact form — with your website if you have one, or just your business idea if you don&rsquo;t. A website is not required to ask for a quote or to start a conversation. I will reply with honest first impressions and suggest the right starting service.</p>
       </details>
     </div>
   </div>
@@ -1501,7 +1505,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow on-light">Pricing &amp; Packages</span>
       <h2>Starter Plans, Honest Starting Prices</h2>
-      <p>Clear starting prices, no vague quotes. Only the Starter Plan for each service is listed here — pick your starting point, and every engagement begins with a free review of your website before anything is charged. Need a bigger scope? That is quoted after the review, based on your project. Monthly plans run month to month; one-time projects are scoped before work begins.</p>
+      <p>Clear starting prices, no vague quotes. Only the Starter Plan for each service is listed here — pick your starting point, and every engagement begins with a free first chat before anything is charged: if you have a website I review it, and if you don&rsquo;t have one yet we simply talk through your business and goals. Need a bigger scope? That is quoted after that chat, based on your project. Monthly plans run month to month; one-time projects are scoped before work begins.</p>
     </div>
 
     <div class="pkg-grid starter-grid reveal">
@@ -1579,7 +1583,7 @@
         </article>
     </div>
 
-    <p class="pkg-note reveal"><strong>Only Starter Plans are listed here.</strong> Every engagement starts with a free review of your website — no long contracts, cancel monthly plans anytime. Need a bigger scope? Tell me about your project and I will quote it after the free review.</p>
+    <p class="pkg-note reveal"><strong>Only Starter Plans are listed here.</strong> Every engagement starts with a free first chat — a review if you have a website, or a conversation about your idea if you don&rsquo;t — no long contracts, cancel monthly plans anytime. Need a bigger scope? Tell me about your project and I will quote it after that chat.</p>
   </div>
 </section>
 
@@ -1644,13 +1648,18 @@
     <div class="reveal">
       <span class="eyebrow on-dark">Hire Me</span>
       <h2>Lets Grow Your Business <span>Together</span></h2>
-      <p class="lead">Tell me about your website and where you want it to rank. I reply with honest first impressions — no pressure, no obligation.</p>
+      <p class="lead">Tell me about your project — with a website or without one. If you have a site, tell me where you want it to rank. If you don&rsquo;t have one yet, just tell me about your business or idea and we will talk it through. I reply with honest first impressions — no pressure, no obligation.</p>
       <ul class="contact-points">
         <li><span class="ck" aria-hidden="true">≫</span><div>Email — <a href="mailto:khawajaehsan700@gmail.com" style="color:#fff;font-weight:700">khawajaehsan700@gmail.com</a><small>Use the form — your message lands straight in my inbox, no email app needed.</small></div></li>
         <li><span class="ck" aria-hidden="true">≫</span><div>Phone / WhatsApp — <a href="tel:+966558421746" style="color:#fff;font-weight:700">+966 55 842 1746</a><small>Available immediately for new SEO projects.</small></div></li>
-        <li><span class="ck" aria-hidden="true">≫</span><div>Free first review of your website<small>I look before I quote — always. You get honest first impressions and a clear SEO plan.</small></div></li>
+        <li><span class="ck" aria-hidden="true">≫</span><div>Free first chat — with or without a website<small>Have a website? I review it before I quote. No website yet? We start with a conversation about your business, your market and your goals — a quote never requires a website.</small></div></li>
       </ul>
     </div>
+    <!-- FormSubmit delivery note: messages only arrive AFTER the one-time activation.
+         The first submission sends an "Activate Form" email to khawajaehsan700@gmail.com —
+         click Activate in it once (check Spam/Promotions too). Until then FormSubmit
+         replies success:"false" (activation) and delivers nothing; the script below
+         detects that instead of showing a false success message. -->
     <form id="contactForm" action="https://formsubmit.co/khawajaehsan700@gmail.com" method="POST" class="reveal">
       <input type="hidden" name="_subject" value="New enquiry from your portfolio website" />
       <input type="hidden" name="_template" value="table" />
@@ -1670,9 +1679,10 @@
       </div>
       <div class="f-row">
         <div class="field">
-          <label for="fSite">Company / Website URL</label>
-          <input id="fSite" name="site" type="text" inputmode="url" placeholder="https://yourwebsite.com" />
-          <p class="field-error">That does not look like a website address.</p>
+          <label for="fSite">Company / Website URL <span class="opt">(optional)</span></label>
+          <input id="fSite" name="website" type="text" inputmode="url" placeholder="https://yourwebsite.com — or leave blank" />
+          <p class="field-hint">No website yet? Leave this blank — you can still ask for a quote, or just start a conversation in the message below.</p>
+          <p class="field-error">That does not look like a website address — or just leave this field blank.</p>
         </div>
         <div class="field">
           <label for="fService">Required SEO Service *</label>
@@ -1692,6 +1702,7 @@
             <option>E-commerce SEO</option>
             <option>Monthly SEO Management</option>
             <option>Not sure yet — advise me</option>
+            <option>Just want to talk first — no website / no project yet</option>
             <option>SEO Starter Plan — Starting at $750/mo</option>
             <option>Local SEO Starter Plan — Starting at $500/mo</option>
             <option>WordPress Starter Plan — Starting at $500</option>
@@ -1703,7 +1714,7 @@
       </div>
       <div class="field">
         <label for="fMsg">Project Details *</label>
-        <textarea id="fMsg" name="message" placeholder="Your goals, your market, and anything else I should know…"></textarea>
+        <textarea id="fMsg" name="message" placeholder="Your goals, your market, and anything else I should know… No website yet? Just tell me about your business or idea here — that is enough to start."></textarea>
         <p class="field-error">Please add a few details about your project (at least 20 characters).</p>
       </div>
       <div class="form-success" id="formSuccess" role="status"></div>
@@ -1963,19 +1974,45 @@
         _captcha: 'false'
       })
     }).then(function(res){
-      if(!res.ok) throw new Error('send failed');
-      return res.json().catch(function(){ return {}; });
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        // FormSubmit answers HTTP 200 even when it refuses a message — most
+        // importantly success:"false" with an "activation" message when the
+        // form has not been activated yet. Never call that a success: the
+        // email was NOT delivered in that case.
+        var okFlag = data && (data.success === true || data.success === 'true');
+        if(!res.ok || (data && (data.success === false || data.success === 'false'))){
+          var err = new Error((data && data.message) ? data.message : 'send failed');
+          err.formMessage = (data && data.message) ? data.message : '';
+          throw err;
+        }
+        if(!okFlag && data && data.message){ /* unknown shape — still surface it */ }
+        return data;
+      });
     }).then(function(){
       success.textContent = 'Thank you, ' + name.split(' ')[0] + ' — your message has been sent and is now in my inbox at khawajaehsan700@gmail.com. I\u2019ll reply to ' + email + ' soon.';
       success.classList.add('show');
       success.scrollIntoView({behavior:'smooth', block:'center'});
       form.reset();
-    }).catch(function(){
+    }).catch(function(err){
       var subject = encodeURIComponent('SEO Enquiry — ' + service + ' — ' + name);
       var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nWebsite: ' + (site || '—') + '\nService: ' + service + '\n\nProject details:\n' + msg);
-      errorBox.innerHTML = 'Sorry — the message could not be sent just now. Please try again in a moment, or email me directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.';
+      var needsActivation = err && err.formMessage && /activat/i.test(err.formMessage);
+      if(needsActivation){
+        errorBox.innerHTML = '<strong>Your message was not delivered yet.</strong> This form still needs its one-time activation: FormSubmit has sent an activation email to khawajaehsan700@gmail.com — the site owner must click <strong>Activate</strong> in that email once, and after that every message arrives directly. To complete this send right now (this also triggers the activation email), use the standard send below — or email directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.<br /><button type="button" class="native-send-btn" id="nativeSendBtn">Complete Send via FormSubmit Page</button>';
+      } else {
+        errorBox.innerHTML = 'Sorry — the direct send did not go through just now, so your message has <strong>not</strong> been delivered. Please use the standard send below, or email me directly at <a href="mailto:khawajaehsan700@gmail.com?subject=' + subject + '&amp;body=' + body + '">khawajaehsan700@gmail.com</a>.<br /><button type="button" class="native-send-btn" id="nativeSendBtn">Send via FormSubmit Page Instead</button>';
+      }
       errorBox.classList.add('show');
       errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+      var nativeBtn = document.getElementById('nativeSendBtn');
+      if(nativeBtn){
+        nativeBtn.addEventListener('click', function(){
+          // Native POST to formsubmit.co — this is the submission FormSubmit
+          // uses to deliver the message and to send the one-time activation
+          // email when the form is not activated yet.
+          HTMLFormElement.prototype.submit.call(form);
+        });
+      }
     }).finally(function(){
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtn;
