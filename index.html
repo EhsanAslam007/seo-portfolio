@@ -262,6 +262,15 @@ dialog{max-width:min(800px,calc(100% - 30px));width:100%;max-height:88dvh;overfl
 @media(max-width:600px){.published-app-grid{grid-template-columns:minmax(0,1fr);gap:16px}.published-app-preview{height:252px;gap:20px}.published-app-icon{width:66px}.published-app-body{padding:17px 19px 21px}.published-app-link{width:100%}.published-apps{margin-bottom:30px}}
 @media(prefers-reduced-motion:reduce){.published-app-card,.published-app-link{transition:none}.published-app-card:hover{transform:none}}
 
+
+/* Mobile project list alignment fix (31 Dec) */
+@media(max-width:640px){
+.project-row{grid-template-columns:1fr auto;grid-template-areas:"title metric" "sub link";gap:6px 16px;align-items:start;padding:18px 2px}
+.project-row h3{grid-area:title;font-size:1.32rem;line-height:1.2}
+.project-row strong{grid-area:metric;text-align:right;white-space:nowrap;font-size:.98rem;padding-top:4px}
+.project-row span{grid-area:sub;font-size:.86rem;line-height:1.45}
+.project-row button{grid-area:link;justify-self:end;text-align:right;padding:4px 0;min-height:34px;font-size:.86rem}
+}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
